@@ -17,6 +17,7 @@ media/
 # Environment
 .env
 .env.local
+.envProduct
 
 # Node / Frontend
 frontend/node_modules/
