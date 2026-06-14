@@ -37,10 +37,10 @@ INSTALLED_APPS = [
 
 # Middleware
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # Static files (production)
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'corsheaders.middleware.CorsMiddleware',  # CORS
+    'django.contrib.sessions.middleware.SessionMiddleware',  # CORS
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -123,7 +123,11 @@ SIMPLE_JWT = {
 }
 
 # CORS
-CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:4200,https://quiz-master-frontend-henna.vercel.app').split(',')
+CORS_ALLOWED_ORIGINS = [
+    "https://quiz-master-frontend-henna.vercel.app",  # Votre URL Vercel exacte
+    "http://localhost:4200",                          # Pour vos tests locaux Angular
+    "http://127.0.0.1:4200",
+]
 CORS_ALLOW_CREDENTIALS = True
 
 # Internationalisation
