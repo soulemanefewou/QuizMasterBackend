@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1,quizmasterbackend-j6qi.onrender.com,.onrender.com').split(',')
+ALLOWED_HOSTS = ['quizmasterbackend-j6qi.onrender.com', 'localhost', '127.0.0.1']
 
 # Applications installées
 INSTALLED_APPS = [
